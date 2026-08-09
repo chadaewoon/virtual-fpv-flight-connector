@@ -1,0 +1,17 @@
+﻿cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as follows."
+title: "VIRTUAL FPV FLIGHT CONNECTOR"
+type: software
+authors:
+  - family-names: "Cha"
+    given-names: "Daewoon"
+    alias: "chadaewoon"
+version: "0.48"
+date-released: "2026-08-08"
+url: "https://chadaewoon.github.io/virtual-fpv-flight-connector/"
+repository-code: "https://github.com/chadaewoon/virtual-fpv-flight-connector"
+license: MIT
+abstract: >-
+  A browser-based virtual FPV flight simulator using Google Photorealistic
+  3D Tiles and user-provided FPV controllers or gamepads. It does not
+  communicate with or control a real drone.

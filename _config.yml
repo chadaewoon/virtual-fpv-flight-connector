@@ -1,0 +1,26 @@
+# GitHub Pages(Jekyll) 설정
+# 저장소: https://github.com/chadaewoon/virtual-fpv-flight-connector
+# 공개 주소: https://chadaewoon.github.io/virtual-fpv-flight-connector/
+#
+# baseurl이 없으면 법무 문서 페이지의 "돌아가기" 링크가 계정 루트로 잘못 이동합니다.
+# 저장소 이름을 바꾸면 baseurl도 반드시 함께 바꿔야 합니다.
+
+title: VIRTUAL FPV FLIGHT CONNECTOR
+description: 브라우저 기반 가상 FPV 비행 시뮬레이터 (실제 드론 제어 아님)
+url: "https://chadaewoon.github.io"
+baseurl: "/virtual-fpv-flight-connector"
+lang: ko
+
+# 렌더링 엔진·글꼴 등 정적 자산은 Jekyll이 가공하지 않고 그대로 전달합니다.
+include:
+  - lib
+
+# 저장소에는 두되 공개 사이트에는 올리지 않을 파일
+# (README가 링크하는 문서는 제외하지 않습니다)
+exclude:
+  - GITHUB_PUBLISHING_GUIDE_KO.md
+  - GITHUB_PUBLISHING_GUIDE_EN.md
+  - Gemfile
+  - Gemfile.lock
+
+plugins: []

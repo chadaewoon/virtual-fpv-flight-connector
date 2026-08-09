@@ -1,0 +1,18 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+
+# Local secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Local test output
+test-results/
+screenshots/
+
