@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting Started — Virtual FPV Flight Connector</title>
+<meta name="description" content="Fly an FPV drone over real cities in Google's 3D map data. No coding required — you'll be airborne in 15 minutes.">
+<meta property="og:title" content="FPV Drone Simulator — Getting Started">
+<meta property="og:description" content="Fly over the Eiffel Tower yourself. 15 minutes to set up.">
+<meta name="theme-color" content="#070d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070d14;
+  --panel:#0d1826;
+  --osd:#d9ffe0;
+  --cyan:#5cc2ff;
+  --amber:#ffca6b;
+  --text:#e6f1fa;
+  --dim:#8fadc6;
+  --dimmer:#5d7a92;
+  --line:rgba(92,194,255,.18);
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--void);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.72;
+  letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% 104%, rgba(92,194,255,.16), transparent 62%),
+    radial-gradient(80% 40% at 50% 100%, rgba(217,255,224,.07), transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 20px 96px}
+
+.hud{
+  position:sticky;top:0;z-index:20;
+  margin:0 -20px 0;padding:10px 20px 9px;
+  background:rgba(7,13,20,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--osd);
+}
+.hud .tick{flex:none}
+.hud .rail{flex:1;height:2px;background:rgba(143,173,198,.22);position:relative;overflow:hidden}
+.hud .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--osd);box-shadow:0 0 8px rgba(217,255,224,.6);transition:width .25s ease}
+.hud .pct{flex:none;color:var(--dimmer)}
+
+header{padding:52px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+  color:var(--cyan);margin-bottom:18px;
+}
+h1{margin:0 0 16px;font-size:32px;line-height:1.24;font-weight:700;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--cyan)}
+.lede{margin:0;color:var(--dim);font-size:16px;line-height:1.75}
+.meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.chip{padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+.chip b{color:var(--osd);font-weight:500}
+
+.primer{padding:38px 0;border-bottom:1px solid var(--line)}
+.primer h2{margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.primer p{margin:0 0 14px;color:var(--dim)}
+.primer p:last-child{margin-bottom:0}
+.primer strong{color:var(--text);font-weight:600}
+
+.step{padding:38px 0;border-bottom:1px solid var(--line)}
+.step-no{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  color:var(--osd);margin-bottom:12px;display:flex;align-items:center;gap:9px;
+}
+.step-no::after{content:'';flex:1;height:1px;background:var(--line)}
+.step h2{margin:0 0 6px;font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.32}
+.step .sub{margin:0 0 20px;color:var(--dimmer);font-size:14px}
+.step p{margin:0 0 15px;color:var(--dim)}
+.step strong{color:var(--text);font-weight:600}
+
+ol.do{margin:0 0 18px;padding:0;list-style:none;counter-reset:d}
+ol.do li{counter-increment:d;position:relative;padding:0 0 12px 32px;color:var(--dim)}
+ol.do li::before{
+  content:counter(d);position:absolute;left:0;top:2px;
+  width:21px;height:21px;border-radius:50%;
+  border:1px solid var(--line);color:var(--cyan);
+  font-family:var(--mono);font-size:11px;
+  display:flex;align-items:center;justify-content:center;
+}
+ol.do li:last-child{padding-bottom:0}
+
+code{
+  font-family:var(--mono);font-size:.86em;
+  background:rgba(92,194,255,.1);border:1px solid var(--line);
+  padding:2px 6px;border-radius:5px;color:var(--osd);word-break:break-all;
+}
+
+.note{
+  margin:18px 0;padding:15px 17px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);
+  border-left:2px solid var(--cyan);
+  font-size:14.5px;line-height:1.7;color:var(--dim);
+}
+.note.warn{border-left-color:var(--amber);background:rgba(255,202,107,.055)}
+.note.warn b{color:var(--amber)}
+.note b{color:var(--text);font-weight:600;display:block;margin-bottom:5px}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dimmer);font-weight:500;width:112px}
+td{color:var(--dim)}
+td b{color:var(--text);font-weight:600}
+.ok{color:var(--osd)}
+.no{color:#ff8b7e}
+
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.key{display:flex;align-items:baseline;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.key kbd{font-family:var(--mono);font-size:12px;color:var(--osd);letter-spacing:.06em}
+.key span{font-size:13px;color:var(--dim)}
+
+.cta{
+  display:block;margin:26px 0 0;padding:17px 20px;
+  border-radius:12px;text-align:center;text-decoration:none;
+  background:linear-gradient(180deg,#4fb8f5,#1f7fd0);
+  color:#04121f;font-weight:700;font-size:16px;letter-spacing:.01em;
+  box-shadow:0 6px 22px rgba(40,140,220,.34);
+}
+.cta:active{transform:translateY(1px)}
+.cta small{display:block;font-family:var(--mono);font-size:11px;font-weight:500;opacity:.72;margin-top:3px;letter-spacing:.04em}
+
+.faq{padding:38px 0 0}
+.faq h2{margin:0 0 20px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:var(--panel);overflow:hidden}
+summary{padding:15px 17px;cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--mono);color:var(--cyan);font-size:17px;flex:none}
+details[open] summary::after{content:'−'}
+details[open] summary{border-bottom:1px solid var(--line)}
+.answer{padding:15px 17px;color:var(--dim);font-size:14.5px;line-height:1.75}
+.answer p{margin:0 0 11px}
+.answer p:last-child{margin-bottom:0}
+.answer strong{color:var(--text);font-weight:600}
+
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dimmer);line-height:1.7}
+
+@media (min-width:640px){
+  body{font-size:16.5px}
+  h1{font-size:40px}
+  header{padding:64px 0 46px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hud" role="status" aria-live="polite">
+    <span class="tick">PREFLIGHT</span>
+    <span class="rail"><span class="fill" id="fill"></span></span>
+    <span class="pct" id="pct">0%</span>
+  </div>
+
+  <header>
+    <div class="eyebrow">VIRTUAL FPV FLIGHT CONNECTOR</div>
+    <h1>Fly over the Eiffel Tower yourself.<br><em>15 minutes to set up.</em></h1>
+    <p class="lede">An FPV drone simulator that flies through Google's real 3D city data. No coding, no experience needed — just follow the steps in order.</p>
+    <div class="meta">
+      <span class="chip">Cost <b>Free</b></span>
+      <span class="chip">Controller <b>Optional</b></span>
+      <span class="chip">Needs <b>PC + Chrome</b></span>
+    </div>
+  </header>
+
+  <section class="primer">
+    <h2>First — what is an API key?</h2>
+    <p>This is the question I get most. It's simpler than it sounds.</p>
+    <p>The simulator <strong>borrows Google's real 3D city data live</strong> and renders it on screen. That's why the buildings in Paris and Tokyo look exactly like the real thing.</p>
+    <p>Google needs to know who's requesting that data, so they issue you an API key. Think of it as <strong>your own name badge for Google's library.</strong> It's free, and it takes about five minutes to create.</p>
+    <div class="note">
+      <b>Why can't you just share yours?</b>
+      If several people used my key, all that usage would land on my account and get billed to me. Everyone carrying their own badge keeps it free for all of us.
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 01</div>
+    <h2>Sign up for Google Cloud</h2>
+    <p class="sub">Your existing Gmail account works fine</p>
+    <ol class="do">
+      <li>Go to <code>console.cloud.google.com</code></li>
+      <li>Sign in with your Google account</li>
+      <li>Follow the signup prompts</li>
+    </ol>
+    <div class="note">
+      <b>A card is required, but you won't be charged</b>
+      It's Google's way of filtering out high-volume abuse. New accounts actually get around <strong>$300 in free credit valid for 90 days</strong> — and personal use barely touches even that.
+    </div>
+    <div class="note warn">
+      <b>If it asks for a one-time prepayment</b>
+      Some card types trigger this. It isn't a fee — it's a <strong>refundable deposit</strong>, returned when you close the billing account. It usually happens with debit cards, so <strong>switching to a regular credit card normally avoids it.</strong>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 02</div>
+    <h2>Turn on the map service</h2>
+    <p class="sub">One switch enables the 3D data</p>
+    <ol class="do">
+      <li>Type <code>Map Tiles API</code> in the search bar at the top</li>
+      <li>Click <b>Map Tiles API</b> in the results</li>
+      <li>Hit the blue <b>Enable</b> button</li>
+    </ol>
+    <p>When the button changes to <strong>Manage</strong>, you're done.</p>
+    <div class="note">
+      <b>Can't find it?</b>
+      Paste this straight into your address bar: <code>console.cloud.google.com/apis/library/tile.googleapis.com</code>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 03</div>
+    <h2>Create your API key</h2>
+    <p class="sub">Time to make that name badge</p>
+    <ol class="do">
+      <li>Left menu → <b>APIs &amp; Services → Credentials</b></li>
+      <li>Click <b>+ Create credentials</b></li>
+      <li>Choose <b>API key</b></li>
+      <li>Copy the string starting with <code>AIzaSy…</code> and keep it somewhere safe</li>
+    </ol>
+    <div class="note">
+      <b>One more minute — lock it down</b>
+      Click the key you just made, go to <strong>API restrictions → Restrict key</strong>, and select <strong>Map Tiles API only</strong>. Now even if the key leaks, it can't be used for anything else.
+    </div>
+    <div class="note warn">
+      <b>Treat your key like a password</b>
+      If you post screenshots or videos, blur out the key field.
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 04</div>
+    <h2>Take off</h2>
+    <p class="sub">Setup is done</p>
+    <ol class="do">
+      <li>Download the file from the GitHub repository</li>
+      <li>Open the HTML file in <b>Chrome</b></li>
+      <li>Paste your key into the <b>API KEY</b> field</li>
+      <li>Pick a launch site — Eiffel Tower, Manhattan, Tokyo Tower…</li>
+      <li>Click <b>ARM · TAKE OFF</b></li>
+    </ol>
+    <a class="cta" href="https://github.com/chadaewoon/virtual-fpv-flight-connector">
+      Get it on GitHub
+      <small>github.com/chadaewoon/virtual-fpv-flight-connector</small>
+    </a>
+    <div class="note">
+      <b>Use Chrome</b>
+      Other browsers may not detect your controller.
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 05</div>
+    <h2>Connect a controller</h2>
+    <p class="sub">Optional, but it changes everything</p>
+    <p><strong>You can fly with just a keyboard.</strong> W/A/S/D to move, Space and Shift to climb and descend. That's a perfectly good way to try it first.</p>
+    <p>If you do have a radio, there's only one thing that matters.</p>
+    <div class="note">
+      <b>If your PC sees it as a game controller, it works</b>
+      Brand doesn't matter. To check ahead of time, search <strong>"game controller"</strong> in Windows and see whether your radio shows up in that settings window.
+    </div>
+    <table>
+      <tr>
+        <th class="ok">Works</th>
+        <td>DJI FPV Controller 2 &amp; 3, RadioMaster TX12 / Pocket / Boxer, Jumper, FrSky — <b>any FPV radio with a USB Joystick (HID) mode</b></td>
+      </tr>
+      <tr>
+        <th class="no">Doesn't</th>
+        <td>DJI's <b>screen-built-in controllers</b> (Mini series and similar). They register as an Android device instead</td>
+      </tr>
+    </table>
+    <ol class="do">
+      <li>Power the radio on <b>first</b>, then connect via USB</li>
+      <li>When the mode prompt appears, choose <b>USB Joystick</b> — not USB Storage</li>
+      <li>The start screen should show <b>Controller connected</b></li>
+      <li>If the axes feel wrong, fix them in <b>Channel Map</b></li>
+    </ol>
+  </section>
+
+  <section class="step">
+    <div class="step-no">STEP 06</div>
+    <h2>Now fly</h2>
+    <p class="sub">Two flight modes</p>
+    <div class="keys">
+      <span class="key"><kbd>M</kbd><span>Switch mode</span></span>
+      <span class="key"><kbd>R</kbd><span>Reset</span></span>
+      <span class="key"><kbd>Wheel</kbd><span>Speed · camera tilt</span></span>
+      <span class="key"><kbd>ESC</kbd><span>Menu</span></span>
+    </div>
+    <table>
+      <tr>
+        <th>Normal</th>
+        <td>Flies like a camera drone and <b>self-levels automatically.</b> Start here if it's your first time</td>
+      </tr>
+      <tr>
+        <th>Manual</th>
+        <td>Real FPV. The sticks command rotation directly, and <b>cutting the throttle kills all thrust — the quad free-falls.</b> Gravity and inertia are fully simulated, so power loops and dives work</td>
+      </tr>
+    </table>
+    <div class="note warn">
+      <b>You will crash in Manual mode at first</b>
+      So does everyone on a real quad. Practice above 500 m, and hit <strong>R</strong> to reset whenever you hit something.
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Common questions</h2>
+
+    <details>
+      <summary>Is it really free?</summary>
+      <div class="answer">
+        <p>Billing counts <strong>one request each time you launch the sim</strong>, and that single launch covers <strong>up to three hours of flying</strong> — including hopping between cities — at no extra cost.</p>
+        <p>The monthly free allowance is generous enough that personal use won't produce a bill. If you'd rather be certain, set a budget alert under <strong>Billing → Budgets &amp; alerts</strong> in Google Cloud.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>It stutters and feels slow</summary>
+      <div class="answer">
+        <p><strong>Your GPU makes a big difference.</strong> Streaming Google's 3D terrain in real time is genuinely demanding.</p>
+        <p>On integrated graphics the frame rate drops, and when it drops far enough the flight itself runs in slow motion. On a machine with a dedicated graphics card it feels like a different program. Your connection speed matters too.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does my country work?</summary>
+      <div class="answer">
+        <p>Coverage depends on where Google offers Photorealistic 3D Tiles. Most major cities in North America, Europe, Japan, and Southeast Asia are covered in rich detail.</p>
+        <p><strong>South Korea is not covered</strong> — buildings there render flat. If a city looks flat, that region simply has no 3D data yet.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is this legal?</summary>
+      <div class="answer">
+        <p>It runs on Google's own official API. Google publishes Photorealistic 3D Tiles through the Map Tiles API specifically so developers can build 3D applications with it — tourism, urban planning, games, visualization.</p>
+        <p>Each user brings their own key, nothing is cached or redistributed since the data streams live from Google's servers, and Google and Cesium attribution stays visible on screen at all times.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Will it help me learn real FPV?</summary>
+      <div class="answer">
+        <p>It helps with stick feel. The physics model covers gravity, thrust, inertia and drag, and the rate curves follow standard FPV settings.</p>
+        <p>What it doesn't reproduce is the vibration, wind, and video noise of a real quad.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>I'm stuck somewhere</summary>
+      <div class="answer">
+        <p>Open an <strong>Issue</strong> on the GitHub repository, or leave a comment on the post. Tell me which step you're stuck on and I'll help.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    An independent, non-commercial hobby project. Not affiliated with, endorsed by, or sponsored by Google, Cesium or DJI.<br>
+    Map data © Google
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var fill=document.getElementById('fill'), pct=document.getElementById('pct'), t=false;
+  function upd(){
+    var h=document.documentElement,
+        max=h.scrollHeight-h.clientHeight,
+        p=max>0?Math.min(100,Math.round(window.scrollY/max*100)):0;
+    fill.style.width=p+'%'; pct.textContent=p+'%';
+    t=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!t){t=true;requestAnimationFrame(upd);}
+  },{passive:true});
+  upd();
+})();
+</script>
+
+</body>
+</html>
